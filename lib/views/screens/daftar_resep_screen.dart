@@ -1,39 +1,43 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../data/database/penyimpanan_data_resep.dart';
+import '../../data/repositories/kontrak_resep.dart';
+import '../../viewmodels/state_daftar_resep.dart';
+import '../../viewmodels/view_daftar_resep.dart';
 import '../../widgets/kartu_resep.dart';
 import 'detail_resep_screen.dart';
 import 'form_resep_screen.dart';
 
 class DaftarResepScreen extends StatefulWidget {
-  const DaftarResepScreen({super.key});
+  final ViewModelDaftarResep? viewModel;
+
+  const DaftarResepScreen({super.key, this.viewModel});
 
   @override
   State<DaftarResepScreen> createState() => _DaftarResepScreenState();
 }
 
 class _DaftarResepScreenState extends State<DaftarResepScreen> {
-  final List _dummyResep = [
-    {
-      'id': '1',
-      'namaResep': 'Tumis Kangkung',
-      'waktu': '30 Menit',
-      'porsi': 3,
-      'gambar': 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400',
-    },
-    {
-      'id': '2',
-      'namaResep': 'Mango Sticky Rice',
-      'waktu': '45 Menit',
-      'porsi': 2,
-      'gambar': 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400',
-    },
-    {
-      'id': '3',
-      'namaResep': 'Nasi Goreng Spesial',
-      'waktu': '30 Menit',
-      'porsi': 3,
-      'gambar': 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400',
-    },
-  ];
+  late final ViewModelDaftarResep _viewModel;
+  late final bool _ownsViewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsViewModel = widget.viewModel == null;
+    _viewModel = widget.viewModel ??
+        ViewModelDaftarResep(
+          repository: RecipeRepositoryImpl(RecipeLocalDataSource()),
+        );
+    _viewModel.ambilDaftarResep();
+  }
+
+  @override
+  void dispose() {
+    if (_ownsViewModel) {
+      _viewModel.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +81,9 @@ class _DaftarResepScreenState extends State<DaftarResepScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const FormResepScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => FormResepScreen(viewModel: _viewModel),
+                      ),
                     );
                   },
                   icon: const Icon(Icons.add, color: Colors.white, size: 20),
@@ -98,33 +104,63 @@ class _DaftarResepScreenState extends State<DaftarResepScreen> {
                 ),
                 const SizedBox(height: 18),
                 Expanded(
-                  child: _dummyResep.isEmpty
-                      ? const Center(
+                  child: ListenableBuilder(
+                    listenable: _viewModel,
+                    builder: (context, _) {
+                      final state = _viewModel.state;
+
+                      if (state.status == StatusDaftarResep.loading &&
+                          state.daftarResep.isEmpty) {
+                        return const Center(
+                          child: CircularProgressIndicator(color: Colors.white),
+                        );
+                      }
+
+                      if (state.status == StatusDaftarResep.error &&
+                          state.daftarResep.isEmpty) {
+                        return Center(
+                          child: Text(
+                            state.pesanError ?? 'Terjadi kesalahan saat memuat resep.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.white, fontSize: 15),
+                          ),
+                        );
+                      }
+
+                      if (state.daftarResep.isEmpty) {
+                        return const Center(
                           child: Text(
                             'Belum ada resep.\nTekan "+ Tambahkan Resep" untuk membuat.',
                             textAlign: TextAlign.center,
                             style: TextStyle(color: Colors.white, fontSize: 15),
                           ),
-                        )
-                      : ListView.builder(
-                          itemCount: _dummyResep.length,
-                          itemBuilder: (context, index) {
-                            final resep = _dummyResep[index];
-                            return KartuResep(
-                              namaResep: resep['namaResep'],
-                              waktuKeterangan: resep['waktu'],
-                              gambarUrl: resep['gambar'],
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => DetailResepScreen(resep: resep),
+                        );
+                      }
+
+                      return ListView.builder(
+                        itemCount: state.daftarResep.length,
+                        itemBuilder: (context, index) {
+                          final resep = state.daftarResep[index];
+                          return KartuResep(
+                            namaResep: resep.name,
+                            waktuKeterangan: resep.waktu,
+                            gambarUrl: resep.gambar,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => DetailResepScreen(
+                                    resep: resep,
+                                    viewModel: _viewModel,
                                   ),
-                                );
-                              },
-                            );
-                          },
-                        ),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
               ],
             ),

@@ -1,9 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../models/data_resep.dart';
+import '../../viewmodels/view_daftar_resep.dart';
 
 class FormResepScreen extends StatefulWidget {
-  final Map? resepEdit;
+  final Recipe? resepEdit;
+  final ViewModelDaftarResep viewModel;
 
-  const FormResepScreen({super.key, this.resepEdit});
+  const FormResepScreen({
+    super.key,
+    this.resepEdit,
+    required this.viewModel,
+  });
 
   @override
   State<FormResepScreen> createState() => _FormResepScreenState();
@@ -24,18 +31,16 @@ class _FormResepScreenState extends State<FormResepScreen> {
   void initState() {
     super.initState();
     final data = widget.resepEdit;
-    _namaController = TextEditingController(text: data?['namaResep'] ?? '');
-    _porsiController = TextEditingController(text: (data?['porsi'] ?? '').toString());
+    _namaController = TextEditingController(text: data?.name ?? '');
+    _porsiController = TextEditingController(
+      text: data != null ? data.porsi.toString() : '',
+    );
     _waktuController = TextEditingController(
-      text: (data?['waktu'] ?? '').toString().replaceAll(' Menit', ''),
+      text: data != null ? data.waktu.replaceAll(' Menit', '').trim() : '',
     );
-    _gambarController = TextEditingController(text: data?['gambar'] ?? '');
-    _bahanController = TextEditingController(
-      text: data?['bahan'] != null ? (data!['bahan'] as List).join('\n') : '',
-    );
-    _langkahController = TextEditingController(
-      text: data?['caraMembuat'] != null ? (data!['caraMembuat'] as List).join('\n') : '',
-    );
+    _gambarController = TextEditingController(text: data?.gambar ?? '');
+    _bahanController = TextEditingController(text: data?.ingredients ?? '');
+    _langkahController = TextEditingController(text: data?.instructions ?? '');
   }
 
   @override
@@ -49,9 +54,44 @@ class _FormResepScreenState extends State<FormResepScreen> {
     super.dispose();
   }
 
-  void _simpanResep() {
+  Future<void> _simpanResep() async {
     if (!_formKey.currentState!.validate()) return;
-    Navigator.pop(context);
+
+    final parsedPorsi = int.tryParse(_porsiController.text.trim()) ?? 1;
+    final rawWaktu = _waktuController.text.trim();
+    final formattedWaktu = rawWaktu.isEmpty
+        ? '30 Menit'
+        : rawWaktu.toLowerCase().contains('menit')
+            ? rawWaktu
+            : '$rawWaktu Menit';
+
+    final recipe = Recipe(
+      id: isEditMode
+          ? widget.resepEdit!.id
+          : DateTime.now().millisecondsSinceEpoch.toString(),
+      name: _namaController.text.trim(),
+      category: widget.resepEdit?.category ?? '',
+      ingredients: _bahanController.text.trim(),
+      instructions: _langkahController.text.trim(),
+      description: widget.resepEdit?.description ?? '',
+      porsi: parsedPorsi > 0 ? parsedPorsi : 1,
+      waktu: formattedWaktu,
+      gambar: _gambarController.text.trim(),
+    );
+
+    final berhasil = isEditMode
+        ? await widget.viewModel.ubahResep(recipe)
+        : await widget.viewModel.tambahResep(recipe);
+
+    if (!mounted) return;
+    if (berhasil) {
+      Navigator.pop(context);
+    } else {
+      final pesan = widget.viewModel.state.pesanValidasi ??
+          widget.viewModel.state.pesanError ??
+          'Gagal menyimpan resep.';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    }
   }
 
   @override

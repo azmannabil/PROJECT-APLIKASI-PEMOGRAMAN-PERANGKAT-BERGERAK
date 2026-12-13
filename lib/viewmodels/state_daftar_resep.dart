@@ -1,5 +1,5 @@
 
-import '../domain/resep.dart';
+import '../models/data_resep.dart';
 
 // Status atau kondisi halaman daftar resep.
 enum StatusDaftarResep {
@@ -14,10 +14,10 @@ class StateDaftarResep {
   final StatusDaftarResep status;
 
   // Menyimpan seluruh daftar resep.
-  final List<Resep> daftarResep;
+  final List<Recipe> daftarResep;
 
   // Menyimpan resep yang sedang dibuka.
-  final Resep? resepTerpilih;
+  final Recipe? resepTerpilih;
 
   // Menyimpan pesan kesalahan dari aplikasi.
   final String? pesanError;
@@ -30,7 +30,7 @@ class StateDaftarResep {
 
   StateDaftarResep({
     this.status = StatusDaftarResep.initial,
-    List<Resep> daftarResep = const [],
+    List<Recipe> daftarResep = const [],
     this.resepTerpilih,
     this.pesanError,
     this.pesanValidasi,
@@ -40,8 +40,8 @@ class StateDaftarResep {
   // Membuat state baru berdasarkan state sebelumnya.
   StateDaftarResep copyWith({
     StatusDaftarResep? status,
-    List<Resep>? daftarResep,
-    Resep? resepTerpilih,
+    List<Recipe>? daftarResep,
+    Recipe? resepTerpilih,
     String? pesanError,
     String? pesanValidasi,
     String? pesanSukses,

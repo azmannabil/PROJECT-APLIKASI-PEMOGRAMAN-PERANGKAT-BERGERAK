@@ -1,13 +1,13 @@
 
 import 'package:flutter/foundation.dart';
 
-import '../domain/resep.dart';
-import '../domain/repository_resep.dart';
+import '../data/repositories/test_resep.dart';
+import '../models/data_resep.dart';
 import 'state_daftar_resep.dart';
 
 class ViewModelDaftarResep extends ChangeNotifier {
-  // Repository yang disediakan oleh Anggota 1.
-  final RepositoryResep repository;
+  // Repository yang disediakan oleh lapisan data.
+  final RecipeRepository repository;
 
   // State aplikasi.
   StateDaftarResep _state = StateDaftarResep();
@@ -40,7 +40,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
     );
 
     try {
-      final hasil = await repository.ambilSemuaResep();
+      final hasil = await repository.getRecipes();
 
       _ubahState(
         _state.copyWith(
@@ -64,9 +64,16 @@ class ViewModelDaftarResep extends ChangeNotifier {
   // 2. READ - Mengambil detail resep berdasarkan ID
   // =====================================================
 
-  Future<Resep?> ambilDetailResep(String id) async {
+  Future<Recipe?> ambilDetailResep(String id) async {
     try {
-      final hasil = await repository.ambilResepById(id);
+      final recipes = await repository.getRecipes();
+      Recipe? hasil;
+      for (final item in recipes) {
+        if (item.id == id) {
+          hasil = item;
+          break;
+        }
+      }
 
       if (hasil == null) {
         _ubahState(
@@ -101,8 +108,8 @@ class ViewModelDaftarResep extends ChangeNotifier {
   // 3. VALIDASI - Memeriksa input resep
   // =====================================================
 
-  bool validasiResep(Resep resep) {
-    if (resep.nama.trim().isEmpty) {
+  bool validasiResep(Recipe resep) {
+    if (resep.name.trim().isEmpty) {
       _ubahState(
         _state.copyWith(
           pesanValidasi: 'Nama resep tidak boleh kosong.',
@@ -111,26 +118,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
       return false;
     }
 
-    if (resep.kategori.trim().isEmpty) {
-      _ubahState(
-        _state.copyWith(
-          pesanValidasi: 'Kategori harus dipilih.',
-        ),
-      );
-      return false;
-    }
-
-    if (resep.deskripsi.trim().isEmpty) {
-      _ubahState(
-        _state.copyWith(
-          pesanValidasi: 'Deskripsi tidak boleh kosong.',
-        ),
-      );
-      return false;
-    }
-
-    if (resep.bahan.isEmpty ||
-        resep.bahan.any((bahan) => bahan.trim().isEmpty)) {
+    if (resep.bahanList.isEmpty) {
       _ubahState(
         _state.copyWith(
           pesanValidasi: 'Bahan resep harus diisi dengan benar.',
@@ -139,8 +127,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
       return false;
     }
 
-    if (resep.langkah.isEmpty ||
-        resep.langkah.any((langkah) => langkah.trim().isEmpty)) {
+    if (resep.langkahList.isEmpty) {
       _ubahState(
         _state.copyWith(
           pesanValidasi: 'Langkah memasak harus diisi.',
@@ -162,7 +149,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
   // 4. CREATE - Menambahkan resep baru
   // =====================================================
 
-  Future<bool> tambahResep(Resep resep) async {
+  Future<bool> tambahResep(Recipe resep) async {
     if (!validasiResep(resep)) {
       return false;
     }
@@ -176,10 +163,10 @@ class ViewModelDaftarResep extends ChangeNotifier {
     );
 
     try {
-      await repository.tambahResep(resep);
+      await repository.addRecipe(resep);
 
       // Mengambil ulang daftar resep setelah berhasil disimpan.
-      final hasil = await repository.ambilSemuaResep();
+      final hasil = await repository.getRecipes();
 
       _ubahState(
         _state.copyWith(
@@ -208,7 +195,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
   // 5. UPDATE - Mengubah resep
   // =====================================================
 
-  Future<bool> ubahResep(Resep resep) async {
+  Future<bool> ubahResep(Recipe resep) async {
     if (!validasiResep(resep)) {
       return false;
     }
@@ -222,10 +209,10 @@ class ViewModelDaftarResep extends ChangeNotifier {
     );
 
     try {
-      await repository.ubahResep(resep);
+      await repository.updateRecipe(resep);
 
       // Mengambil ulang data setelah diperbarui.
-      final hasil = await repository.ambilSemuaResep();
+      final hasil = await repository.getRecipes();
 
       _ubahState(
         _state.copyWith(
@@ -265,10 +252,10 @@ class ViewModelDaftarResep extends ChangeNotifier {
     );
 
     try {
-      await repository.hapusResep(id);
+      await repository.deleteRecipe(id);
 
       // Mengambil ulang data setelah dihapus.
-      final hasil = await repository.ambilSemuaResep();
+      final hasil = await repository.getRecipes();
 
       _ubahState(
         _state.copyWith(

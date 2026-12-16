@@ -9,8 +9,8 @@ import 'package:project_aplikasi_pemograman_perangkat_bergerak/widgets/kartu_res
 void main() {
   testWidgets('DaftarResepScreen menampilkan judul dan tombol tambah', (WidgetTester tester) async {
     final viewModel = ViewModelDaftarResep(
-      repository: FakeRecipeRepository([
-        const Recipe(
+      repository: FakeResepRepository([
+        const Resep(
           id: '1',
           name: 'Nasi Goreng Spesial',
           ingredients: 'Nasi\nTelur',
@@ -28,7 +28,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Resepku'), findsOneWidget);
+    expect(find.text('ResepKita'), findsOneWidget);
     expect(find.text('Tambahkan Resep'), findsOneWidget);
     expect(find.byType(KartuResep), findsWidgets);
   });

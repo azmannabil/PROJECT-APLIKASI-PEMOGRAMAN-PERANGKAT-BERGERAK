@@ -1,5 +1,5 @@
-class Recipe {
-  const Recipe({
+class Resep {
+  const Resep({
     required this.id,
     required this.name,
     this.category = '',
@@ -45,7 +45,7 @@ class Recipe {
         'gambar': gambar,
       };
 
-  factory Recipe.fromMap(Map<String, dynamic> map) => Recipe(
+  factory Resep.fromMap(Map<String, dynamic> map) => Resep(
         id: map['id'] as String,
         name: map['name'] as String,
         category: (map['category'] as String?) ?? '',
@@ -57,7 +57,7 @@ class Recipe {
         gambar: (map['gambar'] as String?) ?? '',
       );
 
-  Recipe copyWith({
+  Resep copyWith({
     String? name,
     String? category,
     String? ingredients,
@@ -67,7 +67,7 @@ class Recipe {
     String? waktu,
     String? gambar,
   }) =>
-      Recipe(
+      Resep(
         id: id,
         name: name ?? this.name,
         category: category ?? this.category,

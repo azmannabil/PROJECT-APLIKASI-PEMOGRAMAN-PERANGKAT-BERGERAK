@@ -14,10 +14,10 @@ class StateDaftarResep {
   final StatusDaftarResep status;
 
   // Menyimpan seluruh daftar resep.
-  final List<Recipe> daftarResep;
+  final List<Resep> daftarResep;
 
   // Menyimpan resep yang sedang dibuka.
-  final Recipe? resepTerpilih;
+  final Resep? resepTerpilih;
 
   // Menyimpan pesan kesalahan dari aplikasi.
   final String? pesanError;
@@ -30,7 +30,7 @@ class StateDaftarResep {
 
   StateDaftarResep({
     this.status = StatusDaftarResep.initial,
-    List<Recipe> daftarResep = const [],
+    List<Resep> daftarResep = const [],
     this.resepTerpilih,
     this.pesanError,
     this.pesanValidasi,
@@ -40,8 +40,8 @@ class StateDaftarResep {
   // Membuat state baru berdasarkan state sebelumnya.
   StateDaftarResep copyWith({
     StatusDaftarResep? status,
-    List<Recipe>? daftarResep,
-    Recipe? resepTerpilih,
+    List<Resep>? daftarResep,
+    Resep? resepTerpilih,
     String? pesanError,
     String? pesanValidasi,
     String? pesanSukses,

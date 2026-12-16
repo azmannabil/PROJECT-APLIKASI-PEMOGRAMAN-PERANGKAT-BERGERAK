@@ -61,7 +61,7 @@ class _DaftarResepScreenState extends State<DaftarResepScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Resepku',
+                  'ResepKita',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,

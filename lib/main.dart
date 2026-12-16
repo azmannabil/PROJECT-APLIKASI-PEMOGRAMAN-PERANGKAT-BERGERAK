@@ -11,7 +11,7 @@ class ResepkuApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Resepku',
+      title: 'ResepKita',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primaryColor: const Color(0xFF8B2626),

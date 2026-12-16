@@ -18,6 +18,8 @@
 | 1 | 5-12 | ChatGPT | Jelaskan cara membuat model Resep pada flutter | Sebagian | Menyesuaikan atribut model dengan kebutuhan aplikasi ResepKita. |
 | 2 | 8-12 | ChatGPT | Jelaskan cara membuat Repository dan FakeRepository | Sebagian |
 Menyesuaikan kode dengan struktur penyimpanan data pada aplikasi.|
+| 2 | 8-12 | AntiGravity  | Membantu sintaks yang eror | Sebagian |
+Perbaikan kode.|
 
 ## Aqila Rizaldy Bintang Ramadhan - View
 

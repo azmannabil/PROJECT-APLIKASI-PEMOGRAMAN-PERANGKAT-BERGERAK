@@ -29,5 +29,5 @@ Perbaikan kode.|
 | 2 | 8 -12 | ChatGPT | Jelaskan fungsi masing masing dari view dan widgets | Sebagian | Tidak saya ingin mengetahui penjelasan dan fungsi dari view dan widgets |
 
 ## Refleksi Singkat - View
-- Menejelaskan cara membuat view yang tepat dengan flutter
+- Menjelaskan cara membuat view yang tepat dengan flutter
 

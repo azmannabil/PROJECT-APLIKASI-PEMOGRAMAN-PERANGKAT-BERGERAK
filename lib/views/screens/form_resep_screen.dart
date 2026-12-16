@@ -165,7 +165,17 @@ class _FormResepScreenState extends State<FormResepScreen> {
                         controller: _namaController,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontWeight: FontWeight.bold),
-                        validator: (val) => val == null || val.isEmpty ? 'Wajib diisi' : null,
+                        errorBuilder:(context, errorText) {
+                          return Center(
+                            child: Text(
+                              errorText, textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.red, 
+                                fontSize: 14),
+                            ),
+                          );
+                        },
+                        validator: (val) => val == null || val.trim().isEmpty ? 'Wajib diisi' : null,
                         decoration: const InputDecoration(
                           hintText: 'NAMA RESEP?',
                           isDense: true,

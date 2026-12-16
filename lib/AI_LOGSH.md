@@ -9,3 +9,10 @@
 
 ## Refleksi Singkat
 - Di bagian logika aplikasi 
+
+## Aqila Rizaldy Bintang Ramadhan - View
+
+| No | Tanggal | Tools AI | Prompt (ringkas) | Hasil dipakai? | Perubahan yang dilakukan &alasannya |
+|---:|:--------|:---------|:-----------------|:---------------|:-------------------------------------|
+| 1 | 4-12 | ChatGPT | apakah itu termasuk dari view saja? karna saya mendapatkan pembagian tugas pada bagian view | Beberapa | Membuat Struktur lib dari View dan penerapan sintaks|
+| 2 | 16 -12 | ChatGPT | Jelaskan fungsi masing masing dari view dan widgets | Sebagian | Tidak saya ingin mengetahui penjelasan dan fungsi dari view dan widgets |

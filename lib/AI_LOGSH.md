@@ -4,7 +4,7 @@
 
 | No | Tanggal | Tools AI | Prompt (ringkas) | Hasil dipakai? | Perubahan yang dilakukan &alasannya |
 |---:|:--------|:---------|:-----------------|:---------------|:-------------------------------------|
-| 1 | 5-12 | ChatGPT | Buat unit test untuk method addItem di ViewModel | Sebagian | Menambah kasus input kosong; AI hanya menguji kasus sukses |
+| 1 | 5-12 | ChatGPT | Buat untuk di logika method [] | Sebagian | Menambah kasus input kosong; AI hanya menguji kasus sukses |
 | 2 | 6-12 | ChatGPT | Jelaskan detail fungsi masing-masing baris kode | Sebagian | Tidak ada ini sebagaimana saya meminta penjelasan lebih detail saja|
 
 =======
@@ -18,7 +18,7 @@
 | 1 | 5-12 | ChatGPT | Jelaskan cara membuat model Resep pada flutter | Sebagian | Menyesuaikan atribut model dengan kebutuhan aplikasi ResepKita. |
 | 2 | 8-12 | ChatGPT | Jelaskan cara membuat Repository dan FakeRepository | Sebagian |
 Menyesuaikan kode dengan struktur penyimpanan data pada aplikasi.|
-| 2 | 8-12 | AntiGravity  | Membantu sintaks yang eror | Sebagian |
+| 3 | 8-12 | AntiGravity  | Membantu sintaks yang eror | Sebagian |
 Perbaikan kode.|
 
 ## Aqila Rizaldy Bintang Ramadhan - View
@@ -30,4 +30,3 @@ Perbaikan kode.|
 
 ## Refleksi Singkat - View
 - Menjelaskan cara membuat view yang tepat dengan flutter
-

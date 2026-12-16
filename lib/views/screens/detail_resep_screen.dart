@@ -4,7 +4,7 @@ import '../../viewmodels/view_daftar_resep.dart';
 import 'form_resep_screen.dart';
 
 class DetailResepScreen extends StatelessWidget {
-  final Recipe resep;
+  final Resep resep;
   final ViewModelDaftarResep viewModel;
 
   const DetailResepScreen({
@@ -13,14 +13,14 @@ class DetailResepScreen extends StatelessWidget {
     required this.viewModel,
   });
 
-  Recipe _currentRecipe() {
+  Resep _currentResep() {
     for (final item in viewModel.state.daftarResep) {
       if (item.id == resep.id) return item;
     }
     return resep;
   }
 
-  void _konfirmasiHapus(BuildContext context, Recipe currentResep) {
+  void _konfirmasiHapus(BuildContext context, Resep currentResep) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -50,7 +50,7 @@ class DetailResepScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: viewModel,
       builder: (context, _) {
-        final currentResep = _currentRecipe();
+        final currentResep = _currentResep();
         final bahanList = currentResep.bahanList;
         final langkahList = currentResep.langkahList;
 

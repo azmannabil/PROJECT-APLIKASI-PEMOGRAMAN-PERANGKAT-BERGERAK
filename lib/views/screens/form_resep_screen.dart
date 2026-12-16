@@ -3,7 +3,7 @@ import '../../models/data_resep.dart';
 import '../../viewmodels/view_daftar_resep.dart';
 
 class FormResepScreen extends StatefulWidget {
-  final Recipe? resepEdit;
+  final Resep? resepEdit;
   final ViewModelDaftarResep viewModel;
 
   const FormResepScreen({
@@ -65,7 +65,7 @@ class _FormResepScreenState extends State<FormResepScreen> {
             ? rawWaktu
             : '$rawWaktu Menit';
 
-    final recipe = Recipe(
+    final resep = Resep(
       id: isEditMode
           ? widget.resepEdit!.id
           : DateTime.now().millisecondsSinceEpoch.toString(),
@@ -80,8 +80,8 @@ class _FormResepScreenState extends State<FormResepScreen> {
     );
 
     final berhasil = isEditMode
-        ? await widget.viewModel.ubahResep(recipe)
-        : await widget.viewModel.tambahResep(recipe);
+        ? await widget.viewModel.ubahResep(resep)
+        : await widget.viewModel.tambahResep(resep);
 
     if (!mounted) return;
     if (berhasil) {
@@ -165,7 +165,17 @@ class _FormResepScreenState extends State<FormResepScreen> {
                         controller: _namaController,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontWeight: FontWeight.bold),
-                        validator: (val) => val == null || val.isEmpty ? 'Wajib diisi' : null,
+                        errorBuilder:(context, errorText) {
+                          return Center(
+                            child: Text(
+                              errorText, textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.red, 
+                                fontSize: 14),
+                            ),
+                          );
+                        },
+                        validator: (val) => val == null || val.trim().isEmpty ? 'Wajib diisi' : null,
                         decoration: const InputDecoration(
                           hintText: 'NAMA RESEP?',
                           isDense: true,

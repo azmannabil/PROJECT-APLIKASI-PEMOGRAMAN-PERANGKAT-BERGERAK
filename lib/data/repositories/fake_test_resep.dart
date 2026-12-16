@@ -1,26 +1,26 @@
 import '../../models/data_resep.dart';
 import 'test_resep.dart';
 
-class FakeRecipeRepository implements RecipeRepository {
-  FakeRecipeRepository([List<Recipe>? initial])
-      : _recipes = List<Recipe>.from(initial ?? []);
+class FakeResepRepository implements ResepRepository {
+  FakeResepRepository([List<Resep>? initial])
+      : _resep = List<Resep>.from(initial ?? []);
 
-  final List<Recipe> _recipes;
-
-  @override
-  Future<List<Recipe>> getRecipes() async => List.unmodifiable(_recipes);
+  final List<Resep> _resep;
 
   @override
-  Future<void> addRecipe(Recipe recipe) async => _recipes.add(recipe);
+  Future<List<Resep>> getResep() async => List.unmodifiable(_resep);
 
   @override
-  Future<void> updateRecipe(Recipe recipe) async {
-    final index = _recipes.indexWhere((item) => item.id == recipe.id);
+  Future<void> addResep(Resep resep) async => _resep.add(resep);
+
+  @override
+  Future<void> updateResep(Resep resep) async {
+    final index = _resep.indexWhere((item) => item.id == resep.id);
     if (index == -1) throw Exception('Resep tidak ditemukan.');
-    _recipes[index] = recipe;
+    _resep[index] = resep;
   }
 
   @override
-  Future<void> deleteRecipe(String id) async =>
-      _recipes.removeWhere((item) => item.id == id);
+  Future<void> deleteResep(String id) async =>
+      _resep.removeWhere((item) => item.id == id);
 }

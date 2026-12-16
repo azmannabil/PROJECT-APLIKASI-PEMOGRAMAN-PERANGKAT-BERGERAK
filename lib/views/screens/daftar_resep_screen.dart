@@ -26,7 +26,7 @@ class _DaftarResepScreenState extends State<DaftarResepScreen> {
     _ownsViewModel = widget.viewModel == null;
     _viewModel = widget.viewModel ??
         ViewModelDaftarResep(
-          repository: RecipeRepositoryImpl(RecipeLocalDataSource()),
+          repository: ResepRepositoryImpl(ResepLocalDataSource()),
         );
     _viewModel.ambilDaftarResep();
   }

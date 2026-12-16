@@ -14,10 +14,10 @@ class StateDaftarResep {
   final StatusDaftarResep status;
 
   // Menyimpan seluruh daftar resep.
-  final List<Recipe> daftarResep;
+  final List<Resep> daftarResep;
 
   // Menyimpan resep yang sedang dibuka.
-  final Recipe? resepTerpilih;
+  final Resep? resepTerpilih;
 
   // Menyimpan pesan kesalahan dari aplikasi.
   final String? pesanError;
@@ -30,7 +30,7 @@ class StateDaftarResep {
 
   StateDaftarResep({
     this.status = StatusDaftarResep.initial,
-    List<Recipe> daftarResep = const [],
+    List<Resep> daftarResep = const [],
     this.resepTerpilih,
     this.pesanError,
     this.pesanValidasi,
@@ -40,8 +40,8 @@ class StateDaftarResep {
   // Membuat state baru berdasarkan state sebelumnya.
   StateDaftarResep copyWith({
     StatusDaftarResep? status,
-    List<Recipe>? daftarResep,
-    Recipe? resepTerpilih,
+    List<Resep>? daftarResep,
+    Resep? resepTerpilih,
     String? pesanError,
     String? pesanValidasi,
     String? pesanSukses,
@@ -50,6 +50,10 @@ class StateDaftarResep {
     bool hapusPesanValidasi = false,
     bool hapusPesanSukses = false,
   }) {
+    // Pada return StateDaftarResep, jika hapusResepTerpilih bernilai true.
+    // Maka resepTerpilih akan di-set menjadi null. Jika hapusPesanError bernilai true.
+    // Maka pesanError akan di-set menjadi null. 
+    // Hal yang sama berlaku untuk hapusPesanValidasi dan hapusPesanSukses.
     return StateDaftarResep(
       status: status ?? this.status,
       daftarResep: daftarResep ?? this.daftarResep,

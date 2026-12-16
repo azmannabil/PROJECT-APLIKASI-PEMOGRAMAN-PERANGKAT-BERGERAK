@@ -50,6 +50,10 @@ class StateDaftarResep {
     bool hapusPesanValidasi = false,
     bool hapusPesanSukses = false,
   }) {
+    // Pada return StateDaftarResep, jika hapusResepTerpilih bernilai true.
+    // Maka resepTerpilih akan di-set menjadi null. Jika hapusPesanError bernilai true.
+    // Maka pesanError akan di-set menjadi null. 
+    // Hal yang sama berlaku untuk hapusPesanValidasi dan hapusPesanSukses.
     return StateDaftarResep(
       status: status ?? this.status,
       daftarResep: daftarResep ?? this.daftarResep,

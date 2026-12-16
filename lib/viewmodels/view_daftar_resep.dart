@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../data/repositories/test_resep.dart';
@@ -12,9 +11,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
   // State aplikasi.
   StateDaftarResep _state = StateDaftarResep();
 
-  ViewModelDaftarResep({
-    required this.repository,
-  });
+  ViewModelDaftarResep({required this.repository});
 
   // Mengambil state agar bisa dibaca oleh View.
   StateDaftarResep get state => _state;
@@ -85,20 +82,11 @@ class ViewModelDaftarResep extends ChangeNotifier {
         return null;
       }
 
-      _ubahState(
-        _state.copyWith(
-          resepTerpilih: hasil,
-          hapusPesanError: true,
-        ),
-      );
+      _ubahState(_state.copyWith(resepTerpilih: hasil, hapusPesanError: true));
 
       return hasil;
     } catch (e) {
-      _ubahState(
-        _state.copyWith(
-          pesanError: e.toString(),
-        ),
-      );
+      _ubahState(_state.copyWith(pesanError: e.toString()));
 
       return null;
     }
@@ -111,36 +99,26 @@ class ViewModelDaftarResep extends ChangeNotifier {
   bool validasiResep(Recipe resep) {
     if (resep.name.trim().isEmpty) {
       _ubahState(
-        _state.copyWith(
-          pesanValidasi: 'Nama resep tidak boleh kosong.',
-        ),
+        _state.copyWith(pesanValidasi: 'Nama resep tidak boleh kosong.'),
       );
       return false;
     }
 
     if (resep.bahanList.isEmpty) {
       _ubahState(
-        _state.copyWith(
-          pesanValidasi: 'Bahan resep harus diisi dengan benar.',
-        ),
+        _state.copyWith(pesanValidasi: 'Bahan resep harus diisi dengan benar.'),
       );
       return false;
     }
 
     if (resep.langkahList.isEmpty) {
       _ubahState(
-        _state.copyWith(
-          pesanValidasi: 'Langkah memasak harus diisi.',
-        ),
+        _state.copyWith(pesanValidasi: 'Langkah memasak harus diisi.'),
       );
       return false;
     }
 
-    _ubahState(
-      _state.copyWith(
-        hapusPesanValidasi: true,
-      ),
-    );
+    _ubahState(_state.copyWith(hapusPesanValidasi: true));
 
     return true;
   }
@@ -287,5 +265,14 @@ class ViewModelDaftarResep extends ChangeNotifier {
 
   void resetState() {
     _ubahState(StateDaftarResep());
+  }
+
+  // =====================================================
+  // 8. ERROR - Menangani error dari repository
+  // =====================================================
+  void pesanError(String pesan) {
+    _ubahState(
+      _state.copyWith(status: StatusDaftarResep.error, pesanError: pesan),
+    );
   }
 }

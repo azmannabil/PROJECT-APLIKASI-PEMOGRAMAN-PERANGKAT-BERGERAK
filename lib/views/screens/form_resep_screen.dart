@@ -196,7 +196,7 @@ class _FormResepScreenState extends State<FormResepScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Bahan-bahan',
+                      'Alat dan Bahan',
                       style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),

@@ -1,6 +1,7 @@
 # project_aplikasi_pemograman_perangkat_bergerak
 
-A new Flutter project.
+Resepku
+- Aplikasi media blog untuk berbagi resep makanan sehari-hari
 
 ## Getting Started
 

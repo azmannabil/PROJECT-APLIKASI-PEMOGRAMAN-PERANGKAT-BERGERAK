@@ -19,14 +19,13 @@
 | 2 | 8-12 | ChatGPT | Jelaskan cara membuat Repository dan FakeRepository | Sebagian |
 Menyesuaikan kode dengan struktur penyimpanan data pada aplikasi.|
 
-## Refleksi Singkat - View
-- Menejelaskan cara membuat view yang tepat dengan flutter
-
 ## Aqila Rizaldy Bintang Ramadhan - View
 
 | No | Tanggal | Tools AI | Prompt (ringkas) | Hasil dipakai? | Perubahan yang dilakukan &alasannya |
 |---:|:--------|:---------|:-----------------|:---------------|:-------------------------------------|
-| 1 | 4-12 | ChatGPT | apakah itu termasuk dari view saja? karna saya mendapatkan pembagian tugas pada bagian view | Beberapa | Membuat Struktur lib dari View dan penerapan sintaks|
-| 2 | 16 -12 | ChatGPT | Jelaskan fungsi masing masing dari view dan widgets | Sebagian | Tidak saya ingin mengetahui penjelasan dan fungsi dari view dan widgets |
+| 1 | 7 -12 | ChatGPT | apakah itu termasuk dari view saja? karna saya mendapatkan pembagian tugas pada bagian view | Beberapa | Membuat Struktur lib dari View dan penerapan sintaks|
+| 2 | 8 -12 | ChatGPT | Jelaskan fungsi masing masing dari view dan widgets | Sebagian | Tidak saya ingin mengetahui penjelasan dan fungsi dari view dan widgets |
 
->>>>>>> e6348f003892f968f435bc0111cc7b64ca1edf8e
+## Refleksi Singkat - View
+- Menejelaskan cara membuat view yang tepat dengan flutter
+
